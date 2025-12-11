@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasper Guarin | Portfolio</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins',sans-serif; background:linear-gradient(135deg,#e0eafc,#cfdef3); color:#222; line-height:1.6; overflow-x:hidden; }
+
+    header { background:linear-gradient(135deg,#4c6ef5,#7950f2); color:#fff; padding:100px 20px; text-align:center; border-radius:0 0 40px 40px; box-shadow:0 4px 20px rgba(0,0,0,0.2); }
+    header h1{font-size:3rem;font-weight:700;margin-bottom:10px;letter-spacing:1px;}
+    header p{font-size:1.2rem;opacity:0.9;}
+
+    nav{background:#fff;padding:15px;display:flex;justify-content:center;gap:25px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+    nav a{text-decoration:none;font-weight:600;color:#4c6ef5;transition:.3s;}
+    nav a:hover{color:#364fc7;}
+
+    section{max-width:1100px;margin:60px auto;background:white;padding:40px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);animation:fadeIn 1s ease-in-out;}
+    h2{margin-bottom:20px;color:#343a40;font-size:2rem;}
+
+    #about { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    #about div { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+    #about img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: transform .4s; }
+    #about img:hover { transform: scale(1.07); }
+
+    .pet-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; justify-items: center; margin-top: 20px; }
+    .pet-gallery img { width: 150px; height: 150px; border-radius: 12px; border: 3px solid #fff; cursor: pointer; object-fit: cover; transition: transform .3s, box-shadow .3s; }
+    .pet-gallery img:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .project-item { text-align: center; padding: 15px; border-radius: 12px; background: #f8f9fa; transition: transform .3s, box-shadow .3s; }
+    .project-item:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .project-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    .project-item a { text-decoration: none; color: #4c6ef5; font-weight: 600; display: block; }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+
+    footer{text-align:center;padding:30px;color:white;margin-top:60px;background:#4c6ef5;border-radius:30px 30px 0 0;font-size:1rem;}
+
+    .lightbox {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:10000;}
+    .lightbox img {max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+    .lightbox:target {display:flex;}
+    .close-lightbox {position:absolute;top:20px;right:30px;color:white;font-size:2rem;text-decoration:none;}
+
+    /* Simple copy-friendly contact box */
+    .contact-box {
+      background:#f8f9fa;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+      text-align:center;
+      font-size:1.1rem;
+    }
+    .contact-box p {
+      margin:10px 0;
+      font-weight:500;
+    }
+    .contact-box span {
+      background:white;
+      padding:6px 10px;
+      border-radius:8px;
+      display:inline-block;
+      margin-left:5px;
+      font-family:monospace;
+      cursor:text;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Jasper Guarin</h1>
+  <p>Portfolio • Personal Life • Projects • Pet Gallery</p>
+</header>
+
+<nav>
+  <a href="#about">About Me</a>
+  <a href="#projects">Projects</a>
+  <a href="#pet-gallery">Pet Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about" style="text-align:center;">
+  <div style="
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 700px;
+    margin: auto;
+    backdrop-filter: blur(6px);
+  ">
+
+    <img src="tagay.JPEG" 
+         alt="My Profile Picture" 
+         style="
+           width: 220px;
+           height: 220px;
+           border-radius: 50%;
+           object-fit: cover;
+           border: 6px solid #fff;
+           box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+           margin-bottom: 20px;
+         ">
+
+    <h2 style="color:white;">About Me</h2>
+
+    <p style="font-size:1.1rem;color:white;max-width:600px;margin:auto;">
+      Hello! I'm <strong>Jasper Guarin</strong>, a passionate creator interested in 
+      <strong>technology</strong>, <strong>design</strong>, and building meaningful projects 
+      that make an impact. I enjoy learning, experimenting, and sharing knowledge 
+      through my work.
+    </p>
+
+    <div style="
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:15px;
+      margin-top:30px;
+      color:white;
+      max-width:600px;
+      margin:auto;
+      text-align:left;
+    ">
+      <p><strong>🎂 Birthdate:</strong> June 15, 2006</p>
+      <p><strong>🏠 Address:</strong> Dagohoy St., San Jose, Occidental Mindoro</p>
+      <p><strong>🎵 Favorite Song:</strong> Bohemian Rhapsody by Queen</p>
+      <p><strong>⚽ Sports:</strong> Basketball & Soccer</p>
+      <p><strong>🎨 Favorite Color:</strong> Blue</p>
+      <p><strong>📚 Subjects:</strong> Computer Science & Mathematics</p>
+      <p><strong>💬 Quote:</strong> "The only way to do great work is to love what you do." - Steve Jobs</p>
+      <p><strong>🐱 Pet:</strong> Finn</p>
+    </div>
+
+  </div>
+</section>
+    
+      
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-item">
+      <img src="prev1.jfif" alt="Project 1">
+      <a href="story.html" target="_blank">Project 1</a>
+    </div>
+
+    <div class="project-item">
+      <img src="prev2.jfif" alt="Project 2">
+      <a href="GUARIN CALDERETA.html" target="_blank">Project 2</a>
+    </div>
+
+    <div class="project-item">
+      <img src="prev3.jfif" alt="Project 3">
+      <a href="oF.html" target="_blank">Project 3</a>
+    </div>
+
+    <div class="project-item">
+      <img src="prev4.jfif" alt="Project 4">
+      <a href="CSS.html" target="_blank">Project 4</a>
+    </div>
+
+    <div class="project-item">
+      <img src="prev5.jfif" alt="Project 5">
+      <a href="conversion.html" target="_blank">Project 5</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="pet-gallery">
+  <h2>My Pet Gallery</h2>
+  <div class="pet-gallery">
+    <a href="#pet1"><img src="cat.jpeg"></a>
+    <a href="#pet2"><img src="cat2.jpeg"></a>
+    <a href="#pet3"><img src="cat3.jpeg"></a>
+    <a href="#pet4"><img src="cat4.jpeg"></a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="pet1"><a href="#" class="close-lightbox">&times;</a><img src="cat.jpeg"></div>
+<div class="lightbox" id="pet2"><a href="#" class="close-lightbox">&times;</a><img src="cat2.jpeg"></div>
+<div class="lightbox" id="pet3"><a href="#" class="close-lightbox">&times;</a><img src="cat3.jpeg"></div>
+<div class="lightbox" id="pet4"><a href="#" class="close-lightbox">&times;</a><img src="cat4.jpeg"></div>
+
+<!-- SIMPLE CONTACT SECTION -->
+<section id="contact">
+  <h2>Contact</h2>
+
+  <div class="contact-box">
+    <p>Email: <span>jasperkdsg@gmail.com</span></p>
+    <p>Phone: <span>+63 912 345 6789</span></p>
+    <p>Facebook: <span>fb.com/yourprofile</span></p>
+    <p>Instagram: <span>@yourinstagram</span></p>
+  </div>
+
+</section>
+
+<footer>
+  <p>&copy; 2025 Jasper Guarin. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

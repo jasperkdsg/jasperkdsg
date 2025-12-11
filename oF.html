@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasper's Menu - Order Online</title>
+    <style>
+        /* Reset and General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #d32f2f;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2em;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .menu-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #d32f2f;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category h3 {
+            font-size: 1.3em;
+            color: #d32f2f;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .menu-item {
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .menu-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            color: #d32f2f;
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        /* Order Form Section */
+        .order-form-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .order-form-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #d32f2f;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        .radio-group input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Total and Payment Styles */
+        .total-section {
+            background-color: #e8f5e8;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .total-display {
+            text-align: right;
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .subtotal-display {
+            text-align: right;
+            color: #666;
+            font-size: 1em;
+        }
+
+        .payment-cash-section {
+            display: none;
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+
+        .payment-cash-section.show {
+            display: block;
+        }
+
+        .tendered-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .tendered-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: right;
+        }
+
+        .change-display {
+            background-color: #e3f2fd;
+            padding: 8px;
+            border-radius: 5px;
+            text-align: right;
+            font-weight: bold;
+            color: #1976d2;
+            font-size: 1em;
+        }
+
+        .change-display.warning {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        .change-display.error {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .tendered-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* Submit Button */
+        button[type="submit"] {
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            background-color: #b71c1c;
+        }
+
+        button[type="submit"]:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Jasper's Menu</h1>
+        <p>Simple Online Ordering</p>
+    </header>
+
+    <div class="container">
+        <!-- Menu Section -->
+        <section class="menu-section">
+            <h2>Our Menu</h2>
+
+            <!-- Burgers Category -->
+            <div class="category">
+                <h3>Burgers</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h4>Jasper’s Classic Burger</h4>
+                        <p>Juicy beef patty with cheese, lettuce, tomato, and special sauce</p>
+                        <span class="price">₱329.45</span>
+                        <input type="number" class="quantity-input" name="classic-burger-qty" min="0" value="0" placeholder="Qty" data-price="329.45">
+                    </div>
+
+                    <div class="menu-item">
+                        <h4>Crispy Chicken Burger</h4>
+                        <p>Fried chicken fillet with mayo, lettuce, and pickles</p>
+                        <span class="price">₱301.95</span>
+                        <input type="number" class="quantity-input" name="chicken-burger-qty" min="0" value="0" placeholder="Qty" data-price="301.95">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chicken Meals Category -->
+            <div class="category">
+                <h3>Chicken Meals</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h4>Crispy Fried Chicken</h4>
+                        <p>Golden and crispy seasoned chicken pieces</p>
+                        <span class="price">₱439.45</span>
+                        <input type="number" class="quantity-input" name="fried-chicken-qty" min="0" value="0" placeholder="Qty" data-price="439.45">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks Category -->
+            <div class="category">
+                <h3>Drinks</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h4>Classic Soda (Coke, Sprite, Fanta)</h4>
+                        <span class="price">₱109.45</span>
+                        <input type="number" class="quantity-input" name="soda-qty" min="0" value="0" placeholder="Qty" data-price="109.45">
+                    </div>
+
+                    <div class="menu-item">
+                        <h4>Iced Lemon Tea</h4>
+                        <span class="price">₱136.95</span>
+                        <input type="number" class="quantity-input" name="lemon-tea-qty" min="0" value="0" placeholder="Qty" data-price="136.95">
+                    </div>
+
+                    <div class="menu-item">
+                        <h4>Bottled Water</h4>
+                        <span class="price">₱70.95</span>
+                        <input type="number" class="quantity-input" name="water-qty" min="0" value="0" placeholder="Qty" data-price="70.95">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Form Section -->
+        <section class="order-form-section">
+            <h2>Place Your Order</h2>
+            <form id="orderForm" action="#" method="POST">
+                <div class="form-row">
+                    <div>
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="contact">Contact Number:</label>
+                        <input type="tel" id="contact" name="contact" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="address">Home Address (for Delivery):</label>
+                        <input type="text" id="address" name="address" placeholder="Leave blank if pickup">
+                    </div>
+                </div>
+
+                <div>
+                    <label>Payment Method:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="payment" value="Cash on Delivery" required> Cash on Delivery</label>
+                        <label><input type="radio" name="payment" value="Credit Card"> Credit Card</label>
+                        <label><input type="radio" name="payment" value="Debit Card"> Debit Card</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="date">Pickup or Delivery Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div>
+                    <label for="notes">Additional Notes:</label>
+                    <textarea id="notes" name="notes" placeholder="Any special instructions, allergies, or soda flavor?"></textarea>
+                </div>
+
+                <!-- Total Section -->
+                <div class="total-section">
+                    <div class="subtotal-display" id="subtotal">Subtotal: ₱0.00</div>
+                    <div class="total-display" id="total">Total: ₱0.00</div>
+                </div>
+
+                <!-- Cash Payment Section -->
+                <div class="payment-cash-section" id="cashSection">
+                    <div class="tendered-row">
+                        <label for="tendered">Amount Tendered (Cash):</label>
+                        <input type="number" id="tendered" name="tendered" class="tendered-input" min="0" step="0.01" placeholder="₱0.00">
+                    </div>
+                    <div class="change-display" id="changeDisplay">Change: ₱0.00</div>
+                </div>
+
+                <button type="submit" id="submitBtn" disabled>Submit Order</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Menu prices data (matching the simplified menu)
+        const prices = {
+            'classic-burger-qty': 329.45,
+            'chicken-burger-qty': 301.95,
+            'fried-chicken-qty': 439.45,
+            'soda-qty': 109.45,
+            'lemon-tea-qty': 136.95,
+            'water-qty': 70.95
+        };
+
+        // Calculate total
+        function calculateTotal() {
+            let subtotal = 0;
+            Object.keys(prices).forEach(key => {
+                const input = document.querySelector(`input[name="${key}"]`);
+                const qty = parseInt(input ? input.value : 0) || 0;
+                subtotal += qty * prices[key];
+            });
+
+            const total = subtotal.toFixed(2);
+            document.getElementById('subtotal').textContent = `Subtotal: ₱${subtotal.toFixed(2)}`;
+            document.getElementById('total').textContent = `Total: ₱${total}`;
+
+            // Enable submit if total > 0 and form is valid
+            const form = document.getElementById('orderForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const hasItems = subtotal > 0;
+            const isFormValid = form.checkValidity();
+            submitBtn.disabled = !(hasItems && isFormValid);
+
+            updateChange();
+            return parseFloat(total);
+        }
+
+        // Update change calculation
+        function updateChange() {
+            const total = parseFloat(document.getElementById('total').textContent.replace('Total: ₱', '')) || 0;
+            const tendered = parseFloat(document.getElementById('tendered').value) || 0;
+            const change = tendered - total;
+            const changeDisplay = document.getElementById('changeDisplay');
+
+            if (tendered === 0) {
+                changeDisplay.textContent = 'Change: ₱0.00';
+                changeDisplay.className = 'change-display';
+            } else if (change < 0) {
+                changeDisplay.textContent = `Need ₱${Math.abs(change).toFixed(2)} more`;
+                changeDisplay.className = 'change-display error';
+            } else {
+                changeDisplay.textContent = `Change: ₱${change.toFixed(2)}`;
+                changeDisplay.className = 'change-display';
+            }
+        }
+
+        // Event listeners for quantity inputs
+        document.querySelectorAll('.quantity-input').forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+
+        // Event listeners for payment radio
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const cashSection = document.getElementById('cashSection');
+                cashSection.classList.toggle('show', this.value === 'Cash on Delivery');
+                if (this.value === 'Cash on Delivery') {
+                    document.getElementById('tendered').focus();
+                }
+                calculateTotal();
+            });
+        });
+
+        // Event listener for tendered input
+        document.getElementById('tendered').addEventListener('input', updateChange);
+
+        // Initial calculation
+        calculateTotal();
+
+        // Form submission (simple alert for demo)
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const total = document.getElementById('total').textContent;
+            alert(`Order Submitted!\nTotal: ${total}\n(Connect to your backend for real processing.)`);
+            // Reset form if needed: this.reset(); calculateTotal();
+        });
+    </script>
+</body>
+</html>

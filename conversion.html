@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Length Converter</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  /* Body and background animation */
+  body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Converter card */
+  .converter {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+  }
+
+  .converter:hover {
+    transform: scale(1.05);
+  }
+
+  .converter h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* Inputs and selects */
+  .converter input, .converter select {
+    padding: 12px;
+    font-size: 16px;
+    margin: 10px 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 130px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .converter input:focus, .converter select:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.4);
+    outline: none;
+  }
+
+  .converter select {
+    cursor: pointer;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="converter">
+  <h2>Length Converter</h2>
+  <div>
+    <input type="number" id="inputValue" value="1">
+    <select id="inputUnit">
+      <option value="kilometre">Kilometre</option>
+      <option value="metre">Metre</option>
+      <option value="centimetre" selected>Centimetre</option>
+      <option value="millimetre">Millimetre</option>
+      <option value="micrometre">Micrometre</option>
+      <option value="nanometre">Nanometre</option>
+      <option value="mile">Mile</option>
+      <option value="yard">Yard</option>
+      <option value="foot">Foot</option>
+      <option value="inch">Inch</option>
+      <option value="nauticalmile">Nautical mile</option>
+    </select>
+    =
+    <input type="text" id="outputValue" readonly>
+    <select id="outputUnit">
+      <option value="kilometre">Kilometre</option>
+      <option value="metre" selected>Metre</option>
+      <option value="centimetre">Centimetre</option>
+      <option value="millimetre">Millimetre</option>
+      <option value="micrometre">Micrometre</option>
+      <option value="nanometre">Nanometre</option>
+      <option value="mile">Mile</option>
+      <option value="yard">Yard</option>
+      <option value="foot">Foot</option>
+      <option value="inch">Inch</option>
+      <option value="nauticalmile">Nautical mile</option>
+    </select>
+  </div>
+</div>
+
+<script>
+const conversionFactors = {
+  kilometre: 1000,
+  metre: 1,
+  centimetre: 0.01,
+  millimetre: 0.001,
+  micrometre: 0.000001,
+  nanometre: 0.000000001,
+  mile: 1609.34,
+  yard: 0.9144,
+  foot: 0.3048,
+  inch: 0.0254,
+  nauticalmile: 1852
+};
+
+function convertLength() {
+  const inputValue = parseFloat(document.getElementById('inputValue').value);
+  const inputUnit = document.getElementById('inputUnit').value;
+  const outputUnit = document.getElementById('outputUnit').value;
+
+  const inMetres = inputValue * conversionFactors[inputUnit];
+  const outputValue = inMetres / conversionFactors[outputUnit];
+  document.getElementById('outputValue').value = outputValue;
+}
+
+document.getElementById('inputValue').addEventListener('input', convertLength);
+document.getElementById('inputUnit').addEventListener('change', convertLength);
+document.getElementById('outputUnit').addEventListener('change', convertLength);
+
+convertLength();
+</script>
+
+</body>
+</html>
